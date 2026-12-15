@@ -106,8 +106,6 @@ gh repo-stats-plus repo-stats --continue-on-error
 
 If the extension doesn't pick up your `.env` on its own (for example, the log shows `injected env (0) from .env`), this export step is the workaround.
 
-> **Note:**Use an absolute path for `OUTPUT_DIR` / `--output-dir`. Relative paths currently resolve from the extension's install directory (`~/.local/share/gh/extensions/gh-repo-stats-plus/`), not the directory you run the command from.
-
 ### Process Missing Repositories
 
 ```bash
