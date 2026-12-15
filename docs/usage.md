@@ -83,7 +83,9 @@ Each `.env` sets the org, its own output location, and credentials:
 ```bash
 # org-a/.env
 ORG_NAME=org-a
-OUTPUT_DIR=output
+# Use an absolute, org-specific path; relative OUTPUT_DIR and --output-dir paths
+# resolve from the extension's installation directory.
+OUTPUT_DIR=/absolute/path/to/migrations/org-a/output
 
 # Auth: use either a PAT or a GitHub App
 ACCESS_TOKEN=<your_token>
