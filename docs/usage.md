@@ -66,6 +66,48 @@ gh repo-stats-plus repo-stats \
 
 > **Note:** `--app-installation-id` is optional. When omitted, the CLI automatically looks up the installation ID via the GitHub API. You can still provide it explicitly to skip the lookup.
 
+### Using a .env File
+
+A `.env` file is useful when running repo-stats against multiple orgs: give each org its own folder and `.env`, and keep outputs separate.
+
+```text
+migrations/
+├── org-a/
+│   └── .env
+└── org-b/
+    └── .env
+```
+
+Each `.env` sets the org, its own output location, and credentials:
+
+```bash
+# org-a/.env
+ORG_NAME=org-a
+# Use an absolute, org-specific path; relative OUTPUT_DIR and --output-dir paths
+# resolve from the extension's installation directory.
+OUTPUT_DIR=/absolute/path/to/migrations/org-a/output
+
+# Auth: use either a PAT or a GitHub App
+ACCESS_TOKEN=<your_token>
+
+# or
+APP_ID=<app_id>
+PRIVATE_KEY_FILE=/path/to/private-key.pem
+APP_INSTALLATION_ID=<installation_id_for_org-a>
+```
+
+Load the file into your shell, then run from that folder:
+
+```bash
+cd org-a
+set -a; source .env; set +a
+gh repo-stats-plus repo-stats --continue-on-error
+```
+
+`set -a` exports every variable the file defines, and `set +a` turns that off again. Because each org has its own `.env`, credentials (such as per-org GitHub App installation IDs) and results never mix.
+
+If the extension doesn't pick up your `.env` on its own (for example, the log shows `injected env (0) from .env`), this export step is the workaround.
+
 ### Process Missing Repositories
 
 ```bash
